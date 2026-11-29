@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfred FX</title>
+<meta name="description" content="Alfred FX, the functional line: French chocolate, gummies, tea and capsules made with functional mushrooms and botanicals, in three families. Focus, Calm and Entertaining.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Alfred FX · The Functional Line">
+<meta property="og:description" content="French Excellence · California Wildness. Three families, one formula each: Solar Surge, Moonlit Serenity and Eros Flame.">
+<meta property="og:image" content="img/solar-surge.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: one centered column (1120px). The three families stand side by side,
+     each with the one color its own wrapper is painted in; everything else is black and gold. */
+  --black: #080706;
+  --ink: #13110d;
+  --gold: #c9a84c;
+  --gold-bright: #e2c877;
+  --bone: #f3ede0;
+  --ash: #a8a08f;
+  --rule: rgba(201, 168, 76, 0.3);
+  --solar: #f0913a;
+  --moon: #a9a6f2;
+  --eros: #f0617f;
+  --display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --heraldic: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--black); color: var(--bone); font-family: var(--body); font-size: 16px; line-height: 1.65; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.eyebrow { font-family: var(--heraldic); font-size: 0.72rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); }
+.rule { display: flex; align-items: center; gap: 14px; color: var(--gold); }
+.rule::before, .rule::after { content: ""; height: 1px; flex: 1; background: var(--rule); }
+.rule span { font-size: 1.05rem; line-height: 1; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(8, 7, 6, 0.92); border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 14px; }
+.mark { font-family: var(--heraldic); font-size: 1.05rem; letter-spacing: 0.3em; text-decoration: none; color: var(--bone); white-space: nowrap; }
+.mark b { font-weight: 600; color: var(--gold); }
+.top nav { display: flex; gap: 26px; flex-wrap: wrap; justify-content: flex-end; }
+.top nav a { font-family: var(--heraldic); font-size: 0.68rem; letter-spacing: 0.26em; text-transform: uppercase; text-decoration: none; color: var(--ash); padding-block: 4px; }
+.top nav a:hover { color: var(--gold-bright); }
+
+/* Hero */
+.hero { border-bottom: 1px solid var(--rule); background: radial-gradient(90% 70% at 78% 40%, rgba(201, 168, 76, 0.13), transparent 70%), var(--black); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px; align-items: center; padding-block: 72px 80px; }
+.hero h1 { font-size: clamp(3.4rem, 8.5vw, 6.2rem); line-height: 0.95; letter-spacing: 0.01em; margin-top: 18px; }
+.hero h1 sup { font-size: 0.26em; vertical-align: 2.1em; color: var(--gold); font-family: var(--body); }
+.hero .motto { font-family: var(--display); font-style: italic; font-size: clamp(1.35rem, 2.6vw, 1.8rem); color: var(--gold-bright); margin-top: 14px; }
+.hero .lead { max-width: 34em; margin-top: 22px; color: var(--bone); font-size: 1.05rem; }
+.hero .lead em { font-style: normal; color: var(--gold-bright); }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.btn { display: inline-block; font-family: var(--heraldic); font-size: 0.74rem; letter-spacing: 0.26em; text-transform: uppercase; text-decoration: none; padding: 15px 26px; border: 1px solid var(--gold); color: var(--black); background: var(--gold); transition: background 0.2s, color 0.2s; }
+.btn:hover { background: var(--gold-bright); }
+.btn.ghost { background: transparent; color: var(--gold-bright); }
+.btn.ghost:hover { background: rgba(201, 168, 76, 0.12); }
+.fan { position: relative; aspect-ratio: 1 / 0.76; min-width: 0; }
+.fan img { position: absolute; width: 46%; top: 8%; border: 1px solid rgba(243, 237, 224, 0.16); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.7); }
+.fan img:nth-child(1) { left: 2%; transform: rotate(-9deg); top: 13%; }
+.fan img:nth-child(2) { left: 52%; transform: rotate(9deg); top: 13%; }
+.fan img:nth-child(3) { left: 27%; top: 4%; z-index: 2; }
+
+/* Sections */
+section { padding-block: 84px; }
+.head { max-width: 46em; margin-bottom: 44px; }
+.head h2 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); line-height: 1.08; margin-top: 14px; }
+.head p { margin-top: 16px; color: var(--ash); max-width: 38em; }
+
+/* The line */
+.families { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.family { --tone: var(--gold); display: flex; flex-direction: column; background: var(--ink); border: 1px solid rgba(243, 237, 224, 0.1); border-top: 2px solid var(--tone); }
+.family.solar { --tone: var(--solar); }
+.family.moon { --tone: var(--moon); }
+.family.eros { --tone: var(--eros); }
+.family img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.family .text { display: flex; flex-direction: column; gap: 14px; padding: 26px 24px 28px; flex: 1; }
+.family .kind { font-family: var(--heraldic); font-size: 0.72rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--tone); }
+.family h3 { font-size: 2.05rem; line-height: 1.05; }
+.family h3 sup { font-size: 0.34em; vertical-align: 1.5em; font-family: var(--body); color: var(--ash); }
+.family .scene { font-family: var(--display); font-style: italic; font-size: 1.22rem; line-height: 1.35; color: var(--bone); }
+.family h4 { margin: 6px 0 0; font-family: var(--heraldic); font-weight: 400; font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ash); }
+.family ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 16px; font-size: 0.93rem; }
+.family li { padding-left: 14px; position: relative; }
+.family li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; background: var(--tone); transform: rotate(45deg); }
+.family .known { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(243, 237, 224, 0.12); font-size: 0.9rem; color: var(--ash); }
+.carries { margin-top: 34px; text-align: center; font-family: var(--display); font-style: italic; font-size: 1.3rem; color: var(--gold-bright); }
+
+/* Formats */
+.formats { background: var(--ink); border-block: 1px solid var(--rule); }
+.formats .grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+.pouch figure { margin: 0; }
+.pouch img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid rgba(243, 237, 224, 0.14); }
+.pouch figcaption { margin-top: 12px; font-size: 0.86rem; color: var(--ash); }
+.formatlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.formatlist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.formatlist h3 { font-size: 1.75rem; }
+.formatlist h3 sup { font-size: 0.36em; vertical-align: 1.4em; font-family: var(--body); color: var(--ash); }
+.formatlist p { grid-column: 1; color: var(--ash); font-size: 0.97rem; }
+.stage { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-family: var(--heraldic); font-size: 0.64rem; letter-spacing: 0.26em; text-transform: uppercase; padding: 7px 12px; border: 1px solid var(--rule); color: var(--gold-bright); white-space: nowrap; }
+.stage.later { color: var(--ash); border-color: rgba(243, 237, 224, 0.16); }
+
+/* Standard */
+.gap table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+.tablebox { overflow-x: auto; border: 1px solid var(--rule); }
+.gap th, .gap td { text-align: left; padding: 15px 18px; border-bottom: 1px solid rgba(243, 237, 224, 0.1); vertical-align: top; }
+.gap tr:last-child th, .gap tr:last-child td { border-bottom: 0; }
+.gap thead th { font-family: var(--heraldic); font-weight: 400; font-size: 0.66rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ash); border-bottom: 1px solid var(--rule); }
+.gap thead th:last-child { color: var(--gold-bright); }
+.gap tbody th { font-weight: 400; color: var(--ash); width: 24%; }
+.gap tbody td:first-of-type { color: var(--ash); width: 34%; }
+.gap tbody td:last-child { color: var(--bone); background: rgba(201, 168, 76, 0.06); }
+.values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 56px; }
+.values div { border-top: 1px solid var(--gold); padding-top: 18px; }
+.values h3 { font-family: var(--heraldic); font-weight: 400; font-size: 1.02rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-bright); }
+.values p { margin-top: 10px; color: var(--ash); }
+
+/* Contact */
+.contact { text-align: center; border-top: 1px solid var(--rule); background: radial-gradient(70% 90% at 50% 100%, rgba(201, 168, 76, 0.12), transparent 70%), var(--black); }
+.contact h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.08; margin-top: 16px; }
+.contact p { margin: 16px auto 0; max-width: 34em; color: var(--ash); }
+.contact .address { margin-top: 26px; font-family: var(--display); font-size: 1.5rem; color: var(--bone); overflow-wrap: anywhere; }
+.contact .actions { justify-content: center; margin-top: 22px; }
+
+footer { border-top: 1px solid var(--rule); padding-block: 34px 44px; font-size: 0.8rem; color: var(--ash); }
+footer .wrap { display: grid; gap: 14px; }
+footer .tri { font-family: var(--heraldic); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); font-size: 0.7rem; }
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 52px 60px; }
+  .fan { max-width: 460px; width: 100%; margin-inline: auto; }
+  .families { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; }
+  .formats .grid { grid-template-columns: minmax(0, 1fr); }
+  .pouch { max-width: 420px; }
+  .values { grid-template-columns: minmax(0, 1fr); }
+  section { padding-block: 60px; }
+}
+@media (max-width: 560px) {
+  .top nav { display: none; }
+  .formatlist li { grid-template-columns: minmax(0, 1fr); }
+  .stage { grid-row: auto; grid-column: 1; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Alfred FX, top of page">ALFRED <b>FX</b></a>
+    <nav aria-label="Sections">
+      <a href="#line">The line</a>
+      <a href="#formats">Formats</a>
+      <a href="#standard">The standard</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">The functional line</p>
+        <h1>Alfred FX<sup>™</sup></h1>
+        <p class="motto">French Excellence · California Wildness</p>
+        <p class="lead">A luxury functional line made with functional mushrooms and botanicals. French chocolate, gummies, tea and capsules, in three families: <em>Focus</em>, <em>Calm</em> and <em>Entertaining</em>.</p>
+        <div class="actions">
+          <a class="btn" href="#line">See the line</a>
+          <a class="btn ghost" href="#contact">Partner with us</a>
+        </div>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="img/moonlit-serenity.jpg" alt="" width="1080" height="1350">
+        <img src="img/eros-flame.jpg" alt="" width="1080" height="1350">
+        <img src="img/solar-surge.jpg" alt="" width="1080" height="1350">
+      </div>
+    </div>
+  </div>
+
+  <section id="line">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">The line</p>
+        <h2>Three families, one formula each</h2>
+        <p>Each family is a scene from France and a formula of six actives. The wrapper is the painting; the formula is inside.</p>
+      </div>
+      <div class="families">
+        <article class="family solar">
+          <img src="img/solar-surge.jpg" alt="Solar Surge wrapper: a painted French Riviera coast under a golden sun" width="1080" height="1350">
+          <div class="text">
+            <p class="kind">Focus</p>
+            <h3>Solar Surge<sup>™</sup></h3>
+            <p class="scene">Shine like the French Riviera sun.</p>
+            <h4>The formula</h4>
+            <ul>
+              <li>Lion’s Mane</li><li>Cordyceps</li><li>Maca Root</li><li>Ashwagandha</li><li>Rhodiola Rosea</li><li>Green Tea Extract</li>
+            </ul>
+            <p class="known">Traditionally associated with energy, focus and clarity.</p>
+          </div>
+        </article>
+        <article class="family moon">
+          <img src="img/moonlit-serenity.jpg" alt="Moonlit Serenity wrapper: a painted lavender field in Provence under a crescent moon" width="1080" height="1350">
+          <div class="text">
+            <p class="kind">Calm</p>
+            <h3>Moonlit Serenity<sup>™</sup></h3>
+            <p class="scene">Relax like a peaceful evening in Provence.</p>
+            <h4>The formula</h4>
+            <ul>
+              <li>Reishi</li><li>Ashwagandha</li><li>L-Theanine</li><li>Magnesium</li><li>Chamomile Extract</li><li>Lavender Extract</li>
+            </ul>
+            <p class="known">Traditionally associated with calm and restful sleep.</p>
+          </div>
+        </article>
+        <article class="family eros">
+          <img src="img/eros-flame.jpg" alt="Eros Flame wrapper: a painted Parisian night with a red windmill" width="1080" height="1350">
+          <div class="text">
+            <p class="kind">Entertaining</p>
+            <h3>Eros Flame<sup>™</sup></h3>
+            <p class="scene">Indulge in the romance of a Parisian night.</p>
+            <h4>The formula</h4>
+            <ul>
+              <li>Cordyceps</li><li>Ashwagandha</li><li>Maca Root</li><li>Ginseng</li><li>Tribulus Terrestris</li><li>Horny Goat Weed</li>
+            </ul>
+            <p class="known">Long regarded for vitality, stamina and desire.</p>
+          </div>
+        </article>
+      </div>
+      <p class="carries">Each formula carries across every format.</p>
+    </div>
+  </section>
+
+  <section id="formats" class="formats">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Formats</p>
+        <h2>Four formats, tinctures next</h2>
+        <p>The same three formulas, in the form that suits the moment: a square of chocolate, a gummy, a capsule or a cup of tea.</p>
+      </div>
+      <div class="grid">
+        <div class="pouch">
+          <figure>
+            <img src="img/capsules.jpg" alt="A black and gold Alfred capsule pouch on a linen table, a hand holding one capsule" width="1100" height="1366">
+            <figcaption>Alfred Blend™ capsules: Lion’s Mane, Cordyceps, Reishi, Chaga, ginger root and vitamin C.</figcaption>
+          </figure>
+        </div>
+        <ul class="formatlist">
+          <li><h3>La Tablette<sup>™</sup> FX</h3><p>50 g of French dark chocolate, in 15 squares.</p></li>
+          <li><h3>Gummies</h3><p>60 count, made with vegan pectin.</p></li>
+          <li><h3>Capsules</h3><p>30 count, from the fruiting body.</p></li>
+          <li><h3>Tea</h3><span class="stage later">In formulation</span><p>Green, jasmine and chamomile.</p></li>
+          <li><h3>Tinctures</h3><span class="stage later">Next phase</span><p>One per family.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="standard" class="gap">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">The standard</p>
+        <h2>Clinical brands everywhere, luxury nowhere</h2>
+        <p>Functional mushrooms are sold like supplements. Alfred FX is made, dressed and given like French chocolate.</p>
+      </div>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th scope="col"><span aria-hidden="true">&nbsp;</span></th><th scope="col">Typical functional brand</th><th scope="col">Alfred FX</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Format</th><td>Capsules, powders</td><td>French chocolate, gummies, tea, capsules</td></tr>
+            <tr><th scope="row">Look</th><td>Clinical, bright, mass-market</td><td>True black, gold, heritage type</td></tr>
+            <tr><th scope="row">Story</th><td>Ingredients and dosage</td><td>Ritual, craft, membership</td></tr>
+            <tr><th scope="row">Price tier</th><td>Mid-market</td><td>Luxury and gifting</td></tr>
+            <tr><th scope="row">Relationship</th><td>One-off purchase</td><td>Alfred Society loyalty tiers</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="values">
+        <div><h3>Honor</h3><p>Transparent sourcing. Clean ingredients. Labels that tell the full truth.</p></div>
+        <div><h3>Loyalty</h3><p>Built for those who commit. Every buyer joins Alfred Society, with one member ID and its loyalty tiers.</p></div>
+        <div><h3>Excellence</h3><p>Formulated for peak performance, not mass-market mediocrity.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="eyebrow">For partners and investors</p>
+      <h2>Join us in building Alfred FX</h2>
+      <p>We are preparing the national launch of the line. To see the full presentation, write to us.</p>
+      <p class="address">contact@alfredfx.com</p>
+      <div class="actions"><a class="btn" href="mailto:contact@alfredfx.com?subject=Alfred%20FX">Write to us</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="tri">Honor · Loyalty · Excellence</p>
+    <p>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease.</p>
+    <p>© 2026 Alfred Topshelf. Alfred™, Alfred FX™, La Tablette™, Solar Surge™, Moonlit Serenity™, Eros Flame™ and Alfred Society™ are trademarks of Alfred Topshelf.</p>
+  </div>
+</footer>
+
+</body>
+</html>
